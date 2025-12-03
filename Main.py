@@ -22,7 +22,7 @@ while run:
     keys = pygame.key.get_pressed()
     if keys[pygame.K_LEFT]:
         player.move_ip(-1, 0)
-    elif keys[pygame.K_RIGHT]:
+    elif keys[pygame.K_RIGHT]: # function and logic class
         player.move_ip(1, 0)
     elif keys[pygame.K_UP]:
         player.move_ip(0, -1)
