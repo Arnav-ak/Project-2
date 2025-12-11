@@ -1,7 +1,7 @@
 import pygame
 import time
-import GUI
-import CSV
+from GUI import Window, SCREEN_HEIGHT, SCREEN_WIDTH, RED, BLUE
+from CSV import player_data
 
 #Maze Map (W = Walls, E = End)
 Level_Map = [
@@ -37,13 +37,13 @@ class Player(pygame.sprite.Sprite):
     def update(self, keys):
         dx, dy = 0, 0
         if keys[pygame.K_LEFT]:
-            self.rect.x -= dx
+            dx = -self.speed
         if keys[pygame.K_RIGHT]:
-            self.rect.x += dx
+            dx = self.speed
         if keys[pygame.K_UP]:
-            self.rect.y -= dy
+            dy = -self.speed
         if keys[pygame.K_DOWN]:
-            self.rect.y += dy
+            dy = self.speed
 
         #X movement and collision
         self.rect.x += dx
@@ -62,3 +62,86 @@ class Player(pygame.sprite.Sprite):
                 self.rect.right = wall.rect.top
             if dy < 0:
                 self.rect.left = wall.rect.bottom
+
+class GameControl:
+    """
+    Main operations of the game - Start, Play, End
+    """
+    def __init__(self):
+        pygame.init()
+        self.window = Window()
+        self.clock = pygame.time.Clock()
+        self.state = "START"
+        self.user_name = ""
+
+        self.setup_maze()
+
+    def setup_maze(self):
+        self.all_sprites = pygame.sprite.Group()
+        self.walls = pygame.sprite.Group()
+        block_size = 40
+
+        for r, row in enumerate(Level_Map):
+            for c, char in enumerate(row):
+                x, y = c * block_size, r * block_size
+                if char == 'W':
+                    w = Wall(x, y, block_size)
+                    self.walls.add(w)
+                    self.all_sprites.add(w)
+                elif char == 'E':
+                    self.end_rect = pygame.Rect(x, y, block_size, block_size)
+
+        # Player Creation
+        self.player = Player(45, 45, self.walls)
+        self.all_sprites.add(self.player)
+
+    def run(self):
+        """
+        Mian loop of the game
+        """
+        game_running = True
+        start_time = 0
+        final_time = 0
+
+        while game_running:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    game_running = False
+
+                if self.state == "START" and event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_BACKSPACE:
+                        self.user_name = self.user_name[:-1]
+                    elif event.key == pygame.K_RETURN:
+                        if len(self.user_name) > 0 and self.user_name.isalnum():
+                            self.state = "PLAYING"
+                            start_time = time.time()
+
+                    else:
+                        if len(self.user_name) < 15:
+                            self.user_name += event.unicode
+
+                if self.state == "END" and event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_q:
+                        game_running = False
+
+            if self.state == "START":
+                self.window.draw_start(self.user_name)
+
+            elif self.state == "PLAYING":
+                keys = pygame.key.get_pressed()
+                self.player.update(keys)
+
+                #Check for the win condition
+                if self.player.rect.colliderect(self.end_rect):
+                    final_time = time.time() - start_time
+                    player_data(self.user_name, final_time)
+                    self.state = "END"
+
+                self.window.draw_game(self.all_sprites, self.end_rect)
+
+            elif self.state == "END":
+                self.window.draw_end_screen(self.user_name, final_time)
+
+            self.clock.tick(60)
+
+        pygame.quit()

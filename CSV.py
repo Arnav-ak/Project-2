@@ -1,6 +1,6 @@
 import csv
 import os
-import typing
+
 
 File_name = "maze_user_data.csv"
 
