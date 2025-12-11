@@ -71,4 +71,4 @@ class Window:
         self.screen.blit(message3, (300, 320))
         self.screen.blit(message4, (400, 400))
 
-        pygame.display.update() 
+        pygame.display.update()
