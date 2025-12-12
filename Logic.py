@@ -3,7 +3,8 @@ import time
 from GUI import Window, SCREEN_HEIGHT, SCREEN_WIDTH, RED, BLUE
 from CSV import player_data
 
-#Maze Map (W = Walls, E = End)
+#Maze Map Layout Grid(W = Walls, E = End)
+#Spaces = player path to the end
 Level_Map = [
     # "WWWWWWWWWWWWWWWWWWWW",
     # "W           W      W",
@@ -39,6 +40,10 @@ Level_Map = [
 ]
 
 class Wall(pygame.sprite.Sprite):
+    """
+    Creates the blues walls of the maze, converting the W's into actual pygame walls
+    Inherited from pygame.sprite.Sprite - the builtin Pygame collision features
+    """
     def __init__(self, x: int, y: int, size: int):
         super().__init__()
         self.image = pygame.Surface((size, size))
@@ -47,6 +52,11 @@ class Wall(pygame.sprite.Sprite):
         self.rect.topleft = (x, y)
 
 class Player(pygame.sprite.Sprite):
+    """
+    Creates the Red Square Player icon which can be controlled by the user
+    Sets the speed and size of the square
+    Inherited from pygame.sprite.Sprite - the builtin Pygame collision features for the Red Square Player
+    """
     def __init__(self, x: int, y: int, walls):
         super().__init__()
         self.image = pygame.Surface((20, 20))
@@ -57,6 +67,11 @@ class Player(pygame.sprite.Sprite):
         self.speed = 5
 
     def update(self, keys) -> None:
+        """"
+        Calculates the new position based on the leys pressed by user
+        Takes in the input of the player - Up, Down, Left, and Right arrow as input
+        Dx and Dy for Up down and side to side movement, takes in the wall argument to check for collision making sure the red (square) player stay within the maze
+        """
         dx, dy = 0, 0
         if keys[pygame.K_LEFT]:
             dx = -self.speed
@@ -88,6 +103,10 @@ class Player(pygame.sprite.Sprite):
 class GameControl:
     """
     Main Game - Start, Play, End
+    Manages the different states of the game
+    "START" state shows the name input screen
+    "Playing" shows the game
+    "END" shows the results
     """
     def __init__(self):
         pygame.init()
@@ -99,10 +118,15 @@ class GameControl:
         self.setup_maze()
 
     def setup_maze(self) -> None:
+        """
+        Parses the Level_Map maze gird and generates the spirite objects
+        :return:
+        """
         self.all_sprites = pygame.sprite.Group()
         self.walls = pygame.sprite.Group()
         block_size = 40
 
+        #Loops through every row and character in the map list
         for r, row in enumerate(Level_Map):
             for c, char in enumerate(row):
                 x, y = c * block_size, r * block_size
@@ -119,13 +143,15 @@ class GameControl:
 
     def run(self) -> None:
         """
-        Mian loop of the game
+        Main loop of the game
+        It keeps the game window open and updates the screen until the user quits the game
         """
         game_running = True
         start_time = 0
         final_time = 0
 
         while game_running:
+            #Event handeling - Checks for clicks and key presses
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     game_running = False
@@ -141,6 +167,7 @@ class GameControl:
                             start_time = time.time()
 
                     else:
+                        #Limits name length to 15 characters
                         if len(self.user_name) < 15:
                             self.user_name += event.unicode
 
@@ -157,17 +184,20 @@ class GameControl:
                 keys = pygame.key.get_pressed()
                 self.player.update(keys)
 
-                #Check for the win condition
+                #Check for the win condition - If the player reached the Green end
                 if self.player.rect.colliderect(self.end_rect):
                     final_time = time.time() - start_time
                     player_data(self.user_name, final_time)
-                    self.state = "END"
+                    self.state = "END" #switch to end screen
 
+                #Draws the maze and player
                 self.window.draw_game(self.all_sprites, self.end_rect)
 
             elif self.state == "END":
+                #Draws the summaru screen
                 self.window.draw_end_screen(self.user_name, final_time)
 
+            #Frame rate set to 60 FPS
             self.clock.tick(60)
 
         pygame.quit()
