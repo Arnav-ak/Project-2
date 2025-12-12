@@ -34,8 +34,8 @@ Level_Map = [
     "W      W W     W   W",
     "W WWWWWW WWWWW W WWW",
     "W W          W W   W",
-    "W W WWWWWWWW W WWW W",
-    "W            W   W E", # End at bottom right
+    "W W WWWWWWWW W WWWWW",
+    "W            W     E", # End at bottom right
     "WWWWWWWWWWWWWWWWWWWW",
 ]
 
