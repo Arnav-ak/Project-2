@@ -12,8 +12,8 @@ class Window:
     def __init__(self):
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         pygame.display.set_caption("Maze Game")
-        self.font = pygame.font.SysFont("comicsans", 30)
-        self.small_font = pygame.font.SysFont("comicsans", 20)
+        self.font = pygame.font.SysFont("arial", 30)
+        self.small_font = pygame.font.SysFont("arial", 20)
 
     def draw_start(self, name_input: str) -> None:
         """
