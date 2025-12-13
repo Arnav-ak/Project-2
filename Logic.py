@@ -194,7 +194,7 @@ class GameControl:
                 self.window.draw_game(self.all_sprites, self.end_rect)
 
             elif self.state == "END":
-                #Draws the summaru screen
+                #Draws the summary screen
                 self.window.draw_end_screen(self.user_name, final_time)
 
             #Frame rate set to 60 FPS
