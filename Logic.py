@@ -1,6 +1,6 @@
 import pygame
 import time
-from GUI import Window, SCREEN_HEIGHT, SCREEN_WIDTH, RED, BLUE
+from GUI import Window, RED, BLUE
 from CSV import player_data
 
 #Maze Map Layout Grid(W = Walls, E = End)
@@ -72,6 +72,7 @@ class Player(pygame.sprite.Sprite):
         Takes in the input of the player - Up, Down, Left, and Right arrow as input
         Dx and Dy for Up down and side to side movement, takes in the wall argument to check for collision making sure the red (square) player stay within the maze
         """
+        #Sources : Pygame Front page and Youtube video
         dx, dy = 0, 0
         if keys[pygame.K_LEFT]:
             dx = -self.speed
@@ -120,13 +121,15 @@ class GameControl:
     def setup_maze(self) -> None:
         """
         Parses the Level_Map maze gird and generates the spirite objects
-        :return:
+        Source: Newbie Guide to Pygame website
         """
+        # Source: Pygame.sprite website
         self.all_sprites = pygame.sprite.Group()
         self.walls = pygame.sprite.Group()
         block_size = 40
 
         #Loops through every row and character in the map list
+        #Source: Pygame.sprite website and guide to pygame webiste
         for r, row in enumerate(Level_Map):
             for c, char in enumerate(row):
                 x, y = c * block_size, r * block_size
@@ -151,7 +154,7 @@ class GameControl:
         final_time = 0
 
         while game_running:
-            #Event handeling - Checks for clicks and key presses
+            #Event handeling - Checks for clicks and key presses - Source: Pygame Fornt page and Youtube video
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     game_running = False
@@ -197,7 +200,7 @@ class GameControl:
                 #Draws the summary screen
                 self.window.draw_end_screen(self.user_name, final_time)
 
-            #Frame rate set to 60 FPS
+            #Frame rate set to 60 FPS - Source : Pygame Front Page
             self.clock.tick(60)
 
         pygame.quit()

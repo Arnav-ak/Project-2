@@ -12,6 +12,7 @@ class Window:
     def __init__(self):
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         pygame.display.set_caption("Maze Game")
+        #Source: Stackoverflow website
         self.font = pygame.font.SysFont("arial", 30)
         self.small_font = pygame.font.SysFont("arial", 20)
 
@@ -22,6 +23,7 @@ class Window:
         """
         self.screen.fill(BLACK)
 
+        #Source: Stackoverflow webiste
         user_input = self.font.render("ENTER USER NAME:", True, WHITE)
         intro = self.small_font.render("Press ENTER to start", True, GREEN)
 
@@ -34,7 +36,7 @@ class Window:
         self.screen.blit(text_surface, (210, 260))
         self.screen.blit(intro, (300, 320))
 
-        pygame.display.update() # flip
+        pygame.display.update() # Updates the screen
 
     def draw_game(self, py_sprite, end_rect) -> None:
         """
@@ -61,6 +63,7 @@ class Window:
 
         self.screen.fill(BLACK)
 
+        #Source: Stackoverflow website
         message1 = self.font.render("CONGRATS!! MAZE COMPLETED!", True, GREEN)
         message2 = self.small_font.render(f"Player: {name}", True, WHITE)
         message3 = self.small_font.render(f"Final Time: {final_time:.2f} seconds", True, WHITE)
